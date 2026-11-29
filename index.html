@@ -1,32 +1,45 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz-Cyrl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Главное за день</title>
+<title>Куннинг энг муҳим янгиликлари</title>
 <style>
   :root {
-    --bg: #f6f5f2;
+    --bg: #f3f1ec;
     --card: #ffffff;
-    --text: #1d1d1f;
-    --muted: #6b6b70;
-    --line: #e4e2dd;
-    --accent: #b5562b;
-    --accent-soft: #f6e9e2;
-    --rec: #2f6f4f;
-    --rec-soft: #e6f2ec;
+    --text: #1c1c1e;
+    --muted: #6d6b66;
+    --line: #e5e1d8;
+    --hero-a: #1f3a4d;
+    --hero-b: #2d5a6b;
+    --hero-text: #ffffff;
+    --arch: #b5562b;
+    --arch-soft: #f7e8df;
+    --uz: #1d7a5a;
+    --uz-soft: #e1f2ea;
+    --world: #3756a8;
+    --world-soft: #e5ebfa;
+    --rec-soft: #f6f3ea;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.05);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141416;
-      --card: #1e1e21;
+      --bg: #121315;
+      --card: #1c1d20;
       --text: #ececee;
-      --muted: #9a9aa1;
-      --line: #2e2e33;
-      --accent: #e08a5f;
-      --accent-soft: #3a2a22;
-      --rec: #7cc9a1;
-      --rec-soft: #1f3329;
+      --muted: #9b9aa0;
+      --line: #2c2d31;
+      --hero-a: #16283a;
+      --hero-b: #1f4250;
+      --arch: #e8916a;
+      --arch-soft: #3a271e;
+      --uz: #6fd0a7;
+      --uz-soft: #1b3229;
+      --world: #8aa7f0;
+      --world-soft: #1f2840;
+      --rec-soft: #24252a;
+      --shadow: none;
     }
   }
   * { box-sizing: border-box; }
@@ -35,73 +48,148 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.55;
+    line-height: 1.6;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
-  header h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.02em; }
-  header .period { color: var(--muted); font-size: 14px; }
-  .controls { margin: 18px 0 8px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .controls label { color: var(--muted); font-size: 14px; }
-  select {
-    font: inherit; font-size: 15px; padding: 7px 10px; border-radius: 8px;
-    border: 1px solid var(--line); background: var(--card); color: var(--text);
+
+  /* Шапка */
+  .hero {
+    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    color: var(--hero-text);
+    padding: 34px 18px 70px;
   }
-  h2 {
-    margin: 34px 0 14px; font-size: 13px; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--accent);
+  .hero-in { max-width: 780px; margin: 0 auto; }
+  .kicker { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .hero h1 { margin: 6px 0 6px; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
+  .hero .date { font-size: 17px; opacity: .92; }
+  .hero .period { font-size: 13px; opacity: .7; margin-top: 2px; }
+  .archive { margin-top: 16px; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+  .archive label { opacity: .8; }
+  .archive select {
+    font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); color: #fff;
   }
+  .archive option { color: #000; }
+
+  /* Вкладкалар */
+  .wrap { max-width: 780px; margin: -44px auto 0; padding: 0 14px 60px; }
+  .tabs {
+    display: flex; gap: 6px; background: var(--card); padding: 6px; border-radius: 14px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+    position: sticky; top: 8px; z-index: 5;
+  }
+  .tab {
+    flex: 1; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 15px; font-weight: 600; padding: 11px 6px; border-radius: 10px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .tab .ico { font-size: 17px; }
+  .tab .cnt {
+    font-size: 12px; min-width: 20px; padding: 1px 6px; border-radius: 999px;
+    background: var(--line); color: var(--muted);
+  }
+  .tab[aria-selected="true"][data-k="architecture"] { background: var(--arch-soft); color: var(--arch); }
+  .tab[aria-selected="true"][data-k="uzbekistan"]   { background: var(--uz-soft);   color: var(--uz); }
+  .tab[aria-selected="true"][data-k="world"]        { background: var(--world-soft); color: var(--world); }
+  .tab[aria-selected="true"] .cnt { background: currentColor; color: var(--card); }
+  @media (max-width: 420px) {
+    .tab { font-size: 14px; flex-direction: column; gap: 2px; padding: 8px 4px; }
+  }
+
+  .panel { margin-top: 18px; }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 4px 12px; }
+  .panel-head h2 { margin: 0; font-size: 20px; }
+  .panel-head .sub { font-size: 13px; color: var(--muted); }
+
+  /* Карточка */
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 20px 20px 18px; margin-bottom: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px 20px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+    border-left: 5px solid var(--accent);
   }
-  .num { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
-  .tag {
-    display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent); margin-left: 6px;
+  .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge {
+    width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center;
+    justify-content: center; font-size: 13px; font-weight: 700; background: var(--accent); color: var(--card);
   }
-  .card h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.35; }
+  .chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .when { font-size: 13px; color: var(--muted); margin-left: auto; }
+  .card h3 { margin: 2px 0 10px; font-size: 19px; line-height: 1.35; }
   .card p { margin: 0 0 10px; }
-  .label { font-weight: 600; }
+  .why { color: var(--text); }
+  .lbl { font-weight: 700; }
   .rec {
-    background: var(--rec-soft); border-radius: 10px; padding: 10px 12px; margin: 12px 0 10px;
+    background: var(--rec-soft); border-radius: 12px; padding: 11px 13px; margin: 12px 0 12px;
+    display: flex; gap: 10px;
   }
-  .rec .label { color: var(--rec); }
-  .src { font-size: 14px; color: var(--muted); }
-  .src a { color: var(--accent); text-decoration: none; }
-  .src a:hover { text-decoration: underline; }
+  .rec .ico { font-size: 18px; line-height: 1.5; }
+  .rec p { margin: 0; }
+  .src a {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600;
+    color: var(--accent); text-decoration: none; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .src a:hover { background: var(--accent-soft); }
+  .src span { font-size: 14px; color: var(--muted); }
+
   .empty {
-    background: var(--card); border: 1px dashed var(--line); border-radius: 14px;
-    padding: 28px 20px; text-align: center; color: var(--muted);
+    background: var(--card); border: 1px dashed var(--line); border-radius: 16px;
+    padding: 34px 20px; text-align: center; color: var(--muted);
   }
-  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+  .empty .ico { font-size: 34px; display: block; margin-bottom: 6px; }
+  .note { font-size: 13px; color: var(--muted); margin: 4px 4px 0; }
+
+  footer { margin-top: 30px; font-size: 13px; color: var(--muted); padding: 0 4px; }
+
+  [data-k="architecture"] { --accent: var(--arch);  --accent-soft: var(--arch-soft); }
+  [data-k="uzbekistan"]   { --accent: var(--uz);    --accent-soft: var(--uz-soft); }
+  [data-k="world"]        { --accent: var(--world); --accent-soft: var(--world-soft); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Главное за день</h1>
-    <div class="period" id="period">Загрузка…</div>
-  </header>
-
-  <div class="controls" id="controls" hidden>
-    <label for="day">Архив:</label>
-    <select id="day"></select>
+<section class="hero">
+  <div class="hero-in">
+    <div class="kicker">Кунлик дайжест</div>
+    <h1>Куннинг энг муҳим янгиликлари</h1>
+    <div class="date" id="date">Юкланмоқда…</div>
+    <div class="period" id="period"></div>
+    <div class="archive" id="archive" hidden>
+      <label for="day">Архив:</label>
+      <select id="day"></select>
+    </div>
   </div>
+</section>
 
-  <main id="content"></main>
+<div class="wrap">
+  <nav class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-k="architecture" aria-selected="true"><span class="ico">🏛️</span><span>Архитектура</span><span class="cnt">0</span></button>
+    <button class="tab" role="tab" data-k="uzbekistan" aria-selected="false"><span class="ico">🇺🇿</span><span>Ўзбекистон</span><span class="cnt">0</span></button>
+    <button class="tab" role="tab" data-k="world" aria-selected="false"><span class="ico">🌍</span><span>Дунё</span><span class="cnt">0</span></button>
+  </nav>
+
+  <main class="panel" id="panel"></main>
 
   <footer>
-    Новости выбирает и пересказывает ИИ (Claude) каждый день в 21:00 по Ташкенту.
-    Рекомендации — это мнение ИИ, а не профессиональный финансовый совет.
-    Перед важными решениями проверяйте информацию по ссылке на источник.
+    Янгиликларни сунъий интеллект (Claude) ҳар куни соат 21:00 да (Тошкент вақти) танлайди ва ёзади.
+    Тавсиялар — сунъий интеллект фикри, профессионал молиявий маслаҳат эмас.
+    Муҳим қарор қабул қилишдан олдин манбадаги маълумотни текширинг.
   </footer>
 </div>
 
 <script>
-  // Все тексты вставляются через textContent, чтобы чужой HTML из новостей не мог выполниться.
-  const content = document.getElementById("content");
-  const periodEl = document.getElementById("period");
-  const select = document.getElementById("day");
+  // Барча матнлар textContent орқали қўйилади — янгиликлардаги бегона HTML ишламайди.
+  const SECTIONS = {
+    architecture: { title: "Архитектура ва қурилиш", sub: "Ўзбекистон ичида" },
+    uzbekistan:   { title: "Ўзбекистон", sub: "Мамлакатдаги муҳим воқеалар" },
+    world:        { title: "Дунё", sub: "Бизнес, технология, фан" }
+  };
+  const MONTHS = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+  const DAYS = ["якшанба","душанба","сешанба","чоршанба","пайшанба","жума","шанба"];
+
+  const panel = document.getElementById("panel");
+  const tabs = [...document.querySelectorAll(".tab")];
+  let current = null;
+  let active = (location.hash || "").slice(1);
+  if (!SECTIONS[active]) active = "architecture";
 
   function el(tag, cls, text) {
     const e = document.createElement(tag);
@@ -109,69 +197,100 @@
     if (text !== undefined && text !== null) e.textContent = text;
     return e;
   }
-
   function para(label, text, cls) {
     const p = el("p", cls);
-    p.appendChild(el("span", "label", label + " "));
+    p.appendChild(el("span", "lbl", label + " "));
     p.appendChild(document.createTextNode(text || ""));
     return p;
   }
-
   function safeUrl(u) {
-    try {
-      const url = new URL(u);
-      return (url.protocol === "https:" || url.protocol === "http:") ? url.href : null;
-    } catch { return null; }
+    try { const x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") ? x.href : null; }
+    catch { return null; }
+  }
+  function fmtDate(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return d + " " + MONTHS[m - 1] + " " + y + ", " + DAYS[dt.getUTCDay()];
   }
 
-  function renderCard(item, i) {
-    const card = el("article", "card");
-    const num = el("div", "num", "Новость " + (i + 1));
-    const tagText = item.region || item.category;
-    if (tagText) num.appendChild(el("span", "tag", tagText));
-    card.appendChild(num);
-    card.appendChild(el("h3", null, item.title));
-    card.appendChild(para("Что случилось:", item.summary));
-    card.appendChild(para("Почему важно:", item.why));
-    const rec = el("div", "rec");
-    rec.appendChild(para("Рекомендация:", item.recommendation));
-    card.appendChild(rec);
+  // Эски сонлар билан мослик: "general" -> "world"
+  function items(data, k) {
+    if (!data) return [];
+    if (k === "world" && !data.world && data.general) return data.general;
+    return Array.isArray(data[k]) ? data[k] : [];
+  }
+
+  function card(item, i, k) {
+    const c = el("article", "card");
+    c.dataset.k = k;
+    const meta = el("div", "meta");
+    meta.appendChild(el("span", "badge", String(i + 1)));
+    const tag = item.category || item.region;
+    if (tag) meta.appendChild(el("span", "chip", tag));
+    if (item.published) meta.appendChild(el("span", "when", item.published));
+    c.appendChild(meta);
+    c.appendChild(el("h3", null, item.title));
+    c.appendChild(para("Нима бўлди:", item.summary));
+    c.appendChild(para("Нега муҳим:", item.why, "why"));
+    if (item.recommendation) {
+      const r = el("div", "rec");
+      r.appendChild(el("span", "ico", "💡"));
+      r.appendChild(para("Тавсия:", item.recommendation));
+      c.appendChild(r);
+    }
     const src = el("div", "src");
     const href = safeUrl(item.source_url);
-    src.appendChild(document.createTextNode("Источник: "));
     if (href) {
-      const a = el("a", null, item.source_name || href);
+      const a = el("a", null, "Манба: " + (item.source_name || "очиш") + " ↗");
       a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
       src.appendChild(a);
+    } else if (item.source_name) {
+      src.appendChild(el("span", null, "Манба: " + item.source_name));
+    }
+    c.appendChild(src);
+    return c;
+  }
+
+  function render() {
+    tabs.forEach(t => {
+      const k = t.dataset.k;
+      t.setAttribute("aria-selected", k === active ? "true" : "false");
+      t.querySelector(".cnt").textContent = items(current, k).length;
+    });
+    panel.innerHTML = "";
+    if (!current) return;
+    const s = SECTIONS[active];
+    const head = el("div", "panel-head");
+    head.appendChild(el("h2", null, s.title));
+    head.appendChild(el("span", "sub", s.sub));
+    panel.appendChild(head);
+    const list = items(current, active);
+    if (list.length === 0) {
+      const e = el("div", "empty");
+      e.appendChild(el("span", "ico", "🔍"));
+      e.appendChild(document.createTextNode("Бугун муҳим янгилик топилмади."));
+      panel.appendChild(e);
     } else {
-      src.appendChild(document.createTextNode(item.source_name || "—"));
+      list.forEach((it, i) => panel.appendChild(card(it, i, active)));
     }
-    if (item.published) src.appendChild(document.createTextNode(" · " + item.published));
-    card.appendChild(src);
-    return card;
+    const notes = current.notes || {};
+    const n = notes[active] || (active === "world" && current.note) || "";
+    if (n) panel.appendChild(el("p", "note", n));
   }
 
-  function renderSection(title, items) {
-    content.appendChild(el("h2", null, title));
-    if (!items || items.length === 0) {
-      content.appendChild(el("div", "empty", "За этот день подходящих новостей не нашлось."));
-      return;
-    }
-    items.forEach((it, i) => content.appendChild(renderCard(it, i)));
-  }
+  tabs.forEach(t => t.addEventListener("click", () => {
+    active = t.dataset.k;
+    history.replaceState(null, "", "#" + active);
+    render();
+  }));
 
-  function renderDay(data) {
-    content.innerHTML = "";
-    periodEl.textContent = data.period || data.date || "";
-    renderSection("Архитектура и дизайн", data.architecture);
-    renderSection("Узбекистан и мир", data.general);
-    if (data.note) content.appendChild(el("p", "src", data.note));
-  }
-
-  function showEmpty(msg) {
-    content.innerHTML = "";
-    periodEl.textContent = "";
-    content.appendChild(el("div", "empty", msg));
+  function showMessage(msg) {
+    current = null;
+    render();
+    const e = el("div", "empty");
+    e.appendChild(el("span", "ico", "📰"));
+    e.appendChild(document.createTextNode(msg));
+    panel.appendChild(e);
   }
 
   async function loadJson(path) {
@@ -181,33 +300,34 @@
   }
 
   async function loadDay(date) {
+    document.getElementById("date").textContent = fmtDate(date);
     try {
-      renderDay(await loadJson("data/" + date + ".json"));
+      current = await loadJson("data/" + date + ".json");
+      document.getElementById("period").textContent = current.period || "";
+      render();
     } catch {
-      showEmpty("Не удалось загрузить новости за " + date + ".");
+      showMessage("Бу кун учун янгиликларни юклаб бўлмади.");
     }
   }
 
   async function init() {
     let index;
-    try {
-      index = await loadJson("data/index.json");
-    } catch {
-      showEmpty("Не удалось загрузить список дней. Попробуйте обновить страницу.");
+    try { index = await loadJson("data/index.json"); }
+    catch {
+      document.getElementById("date").textContent = "";
+      showMessage("Янгиликларни юклаб бўлмади. Саҳифани янгиланг.");
       return;
     }
     const dates = (index.dates || []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d));
     if (dates.length === 0) {
-      showEmpty("Первый выпуск появится сегодня примерно в 21:15 по Ташкенту.");
+      document.getElementById("date").textContent = "";
+      showMessage("Биринчи сон бугун соат 21:15 атрофида чиқади.");
       return;
     }
-    dates.forEach(d => {
-      const o = el("option", null, d.split("-").reverse().join("."));
-      o.value = d;
-      select.appendChild(o);
-    });
-    document.getElementById("controls").hidden = false;
-    select.addEventListener("change", () => loadDay(select.value));
+    const sel = document.getElementById("day");
+    dates.forEach(d => { const o = el("option", null, fmtDate(d)); o.value = d; sel.appendChild(o); });
+    document.getElementById("archive").hidden = false;
+    sel.addEventListener("change", () => loadDay(sel.value));
     loadDay(dates[0]);
   }
 
